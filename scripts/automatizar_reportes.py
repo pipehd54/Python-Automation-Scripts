@@ -1,16 +1,21 @@
 import pandas as pd
+from pathlib import Path
 from openpyxl import load_workbook
 from openpyxl.chart import BarChart, Reference
 
-archivo = pd.read_csv('ncr_ride_bookings.csv')
+base_dir = Path(__file__).resolve().parents[1]
+data_dir = base_dir / 'data'
+reporte_path = data_dir / 'Reporte.xlsx'
+
+archivo = pd.read_csv(data_dir / 'ncr_ride_bookings.csv')
 # print(archivo[['Driver Ratings', 'Customer Rating', 'Payment Method']])
 
 tabla = archivo.pivot_table(index='Payment Method', columns='Driver Ratings', values='Customer Rating', aggfunc='sum').round(0)
 # print(tabla)
 
-tabla.to_excel('Reporte.xlsx', startrow=4, sheet_name='Reporte') # Para crear un excel
+tabla.to_excel(reporte_path, startrow=4, sheet_name='Reporte') # Para crear un excel
 
-wb = load_workbook('Reporte.xlsx')
+wb = load_workbook(reporte_path)
 pestana = wb['Reporte']
 
 minima_columna = wb.active.min_column
@@ -32,7 +37,6 @@ pestana.add_chart(barchart, 'B12')
 barchart.title = 'Reporte de Calificaciones'
 barchart.style = 5
 
-wb.save('Reporte.xlsx')
-
+wb.save(reporte_path)
 
 

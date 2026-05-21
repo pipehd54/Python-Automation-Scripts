@@ -38,7 +38,7 @@ PurePath.joinpath(Path.cwd(), 'NuevaCarpeta1', 'Scripts').mkdir(parents=True, ex
 # Metadata
 print(os.path.abspath('Scripts'))
 
-script = Path('api.py')
+script = Path(__file__).resolve().parent / 'api.py'
 print(script.resolve())
 print(script.stem)  # Nombre sin extension
 print(script.suffix)  # Extension
